@@ -1,0 +1,313 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile containing role and verified identity.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["student", "coordinator"] },
+        "affiliation": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted coordinator/admin membership document granting elevated review privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "PublicSettings": {
+      "title": "PublicSettings",
+      "description": "Configurable campus, map provider, pickup desks, and retention settings.",
+      "type": "object",
+      "properties": {
+        "productName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "institutionName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "campusCenterLat": { "type": "number" },
+        "campusCenterLng": { "type": "number" },
+        "campusRadiusKm": { "type": "number" },
+        "mapTileUrl": { "type": "string", "minLength": 10, "maxLength": 250 },
+        "mapAttribution": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "retentionDays": { "type": "number" },
+        "authMode": { "type": "string", "enum": ["demo", "production"] },
+        "buildings": { "type": "array" },
+        "pickupPoints": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "productName",
+        "institutionName",
+        "campusCenterLat",
+        "campusCenterLng",
+        "campusRadiusKm",
+        "mapTileUrl",
+        "mapAttribution",
+        "retentionDays",
+        "authMode",
+        "buildings",
+        "pickupPoints",
+        "updatedAt"
+      ]
+    },
+    "PublicLostFoundItem": {
+      "title": "PublicLostFoundItem",
+      "description": "Publicly readable lost or found item record with obfuscated coordinates and zero PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^FND-[0-9A-Z]+$" },
+        "type": { "type": "string", "enum": ["lost", "found"] },
+        "category": { "type": "string", "enum": ["id_card", "electronics", "wallet_bag", "clothing", "books", "keys", "other"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "eventDateTime": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "locationName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "areaDetail": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "publicLat": { "type": "number" },
+        "publicLng": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 350000 },
+        "imageName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["open", "potential_match", "verification_pending", "ready_for_pickup", "returned", "closed"] },
+        "custodyStatus": { "type": "string", "enum": ["with_finder", "campus_office", "security_desk", "other"] },
+        "handoffPreference": { "type": "string", "maxLength": 180 },
+        "verificationPrompts": { "type": "array" },
+        "hasPrivateVerification": { "type": "boolean" },
+        "contactPreference": { "type": "string", "enum": ["in_app", "campus_desk", "phone_masked", "email_masked"] },
+        "flagged": { "type": "boolean" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "isDemo": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "originalLanguage": { "type": "string", "maxLength": 12 },
+        "lastClaimId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "reportCode",
+        "type",
+        "category",
+        "title",
+        "description",
+        "eventDateTime",
+        "locationName",
+        "areaDetail",
+        "publicLat",
+        "publicLng",
+        "status",
+        "verificationPrompts",
+        "hasPrivateVerification",
+        "contactPreference",
+        "reporterId",
+        "reporterName",
+        "isDemo",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ItemPrivateSecrets": {
+      "title": "ItemPrivateSecrets",
+      "description": "Isolated private distinguishing notes, exact coordinates, contact details, and coordinator notes.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "privateDetails": { "type": "string", "maxLength": 500 },
+        "exactLat": { "type": "number" },
+        "exactLng": { "type": "number" },
+        "contactInfo": { "type": "string", "maxLength": 120 },
+        "coordinatorNotes": { "type": "string", "maxLength": 600 },
+        "flagReason": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "reporterId", "exactLat", "exactLng", "createdAt", "updatedAt"]
+    },
+    "MatchSuggestion": {
+      "title": "MatchSuggestion",
+      "description": "Explainable match suggestion linking one lost item and one found item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostItemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundItemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "score": { "type": "number" },
+        "band": { "type": "string", "enum": ["strong", "possible", "low"] },
+        "reasons": { "type": "array" },
+        "status": { "type": "string", "enum": ["suggested", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 80 },
+        "reviewedAt": { "type": "string", "maxLength": 40 },
+        "coordinatorNote": { "type": "string", "maxLength": 300 },
+        "isDemo": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "lostItemId", "foundItemId", "score", "band", "reasons", "status", "isDemo", "isPublic", "createdAt"]
+    },
+    "VerificationClaim": {
+      "title": "VerificationClaim",
+      "description": "Private ownership verification claim readable only by claimant, item owner, or coordinator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "linkedMatchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "claimantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "claimantName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "prompts": { "type": "array" },
+        "answers": { "type": "array" },
+        "additionalNote": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["needs_coordinator_review", "answers_reviewed", "verified", "rejected", "cancelled"] },
+        "requiresCoordinatorReview": { "type": "boolean" },
+        "coordinatorDecisionNote": { "type": "string", "maxLength": 400 },
+        "pickupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "itemId",
+        "claimantId",
+        "claimantName",
+        "prompts",
+        "answers",
+        "status",
+        "requiresCoordinatorReview",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PickupArrangement": {
+      "title": "PickupArrangement",
+      "description": "Coordinator-scheduled handoff arrangement readable by claimant, owner, and coordinator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "claimId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "claimantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pickupPointId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "pickupPointName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "windowLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "scheduledDate": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "instructions": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "rescheduled", "cancelled"] },
+        "scheduledBy": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "confirmedAt": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "itemId",
+        "claimantId",
+        "reporterId",
+        "pickupPointId",
+        "pickupPointName",
+        "windowLabel",
+        "scheduledDate",
+        "instructions",
+        "status",
+        "scheduledBy",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification scoped by recipientId or coordinator channel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["match_found", "verification_requested", "pickup_scheduled", "item_returned", "system"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "itemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "read": { "type": "boolean" },
+        "deliveryChannel": { "type": "string", "enum": ["in_app_local"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientId", "actorId", "type", "title", "message", "read", "deliveryChannel", "createdAt"]
+    },
+    "AuditEvent": {
+      "title": "AuditEvent",
+      "description": "Immutable activity and custody timeline event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "actorRole": { "type": "string", "enum": ["visitor", "student", "coordinator"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "fromStatus": { "type": "string", "enum": ["open", "potential_match", "verification_pending", "ready_for_pickup", "returned", "closed"] },
+        "toStatus": { "type": "string", "enum": ["open", "potential_match", "verification_pending", "ready_for_pickup", "returned", "closed"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "itemId", "actorId", "actorName", "actorRole", "action", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account profiles with verified email and RBAC role."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Trusted coordinator/admin registry."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PublicSettings" },
+      "description": "Public campus, map, and retention settings (/settings/global)."
+    },
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/PublicLostFoundItem" },
+      "description": "Publicly readable lost and found catalog (strictly free of PII and exact coordinates)."
+    },
+    "/items/{itemId}/private/{secretId}": {
+      "schema": { "$ref": "#/entities/ItemPrivateSecrets" },
+      "description": "Isolated private distinguishing notes, contact info, exact coordinates, and coordinator notes (/private/secrets)."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchSuggestion" },
+      "description": "Explainable match suggestions referencing existing lost and found items."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/VerificationClaim" },
+      "description": "Private ownership verification answers scoped to claimant, item owner, and coordinator."
+    },
+    "/pickups/{pickupId}": {
+      "schema": { "$ref": "#/entities/PickupArrangement" },
+      "description": "Scheduled handoff windows scoped to claimant, item owner, and coordinator."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "In-app user and coordinator notifications."
+    },
+    "/auditEvents/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditEvent" },
+      "description": "Append-only custody and verification audit trail."
+    }
+  }
+}

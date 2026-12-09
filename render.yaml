@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: foundly-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FOUNDLY_AUTH_MODE
+        value: production
+      - key: FOUNDLY_DATA_DIR
+        value: ./data
+      - key: AUTH_SESSION_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: COORDINATOR_PASSCODE
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

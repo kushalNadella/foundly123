@@ -1,0 +1,6 @@
+{
+  "name": "Foundly — Campus & Community Lost and Found",
+  "description": "Report lost and found belongings, discover explainable potential matches, verify ownership privately, explore India-wide map locations, and coordinate safe returns.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

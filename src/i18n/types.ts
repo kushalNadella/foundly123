@@ -1,0 +1,220 @@
+export type LanguageCode = 'en' | 'te' | 'ta' | 'ml' | 'ur' | 'hi' | 'kn' | 'bn';
+
+export interface LanguageMeta {
+  code: LanguageCode;
+  nativeLabel: string;
+  englishLabel: string;
+  speechLang: string;
+  dir: 'ltr' | 'rtl';
+}
+
+export interface TranslationDictionary {
+  nav: {
+    overview: string;
+    browse: string;
+    map: string;
+    matches: string;
+    myReports: string;
+    reportLost: string;
+    reportFound: string;
+    reportItem: string;
+    notifications: string;
+    help: string;
+    coordinator: string;
+    profileRole: string;
+    menu: string;
+  };
+  roles: {
+    visitor: string;
+    student: string;
+    coordinator: string;
+    visitorDesc: string;
+    studentDesc: string;
+    coordinatorDesc: string;
+    demoNotice: string;
+    switchRole: string;
+  };
+  hero: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    ctaLost: string;
+    ctaFound: string;
+    ctaBrowse: string;
+    statActive: string;
+    statMatches: string;
+    statReady: string;
+    statReturned: string;
+  };
+  status: {
+    open: string;
+    potential_match: string;
+    verification_pending: string;
+    ready_for_pickup: string;
+    returned: string;
+    closed: string;
+  };
+  categories: {
+    id_card: string;
+    electronics: string;
+    wallet_bag: string;
+    clothing: string;
+    books: string;
+    keys: string;
+    other: string;
+  };
+  bands: {
+    strong: string;
+    possible: string;
+    low: string;
+  };
+  common: {
+    lost: string;
+    found: string;
+    all: string;
+    searchPlaceholder: string;
+    filterByType: string;
+    filterByCategory: string;
+    filterByStatus: string;
+    filterByLocation: string;
+    sortBy: string;
+    sortNewest: string;
+    sortRelevance: string;
+    resetFilters: string;
+    loading: string;
+    retry: string;
+    cancel: string;
+    save: string;
+    submit: string;
+    back: string;
+    next: string;
+    viewDetails: string;
+    demoBadge: string;
+    lightMode: string;
+    darkMode: string;
+    micStart: string;
+    micStop: string;
+    micUnsupported: string;
+    originalTextNote: string;
+  };
+  forms: {
+    lostTitle: string;
+    foundTitle: string;
+    stepCategory: string;
+    stepDetails: string;
+    stepLocation: string;
+    stepReview: string;
+    fieldTitle: string;
+    fieldDescription: string;
+    fieldPublicDescription: string;
+    fieldDateTime: string;
+    fieldLocationName: string;
+    fieldPrivateDetails: string;
+    fieldPrivateHint: string;
+    fieldFoundPrivacyWarning: string;
+    fieldCustody: string;
+    custodyFinder: string;
+    custodyOffice: string;
+    custodySecurity: string;
+    custodyOther: string;
+    fieldHandoffPref: string;
+    fieldContactPref: string;
+    fieldPhoto: string;
+    replacePhoto: string;
+    removePhoto: string;
+    consentLabel: string;
+    reviewNotice: string;
+    submitSuccessTitle: string;
+    reportIdLabel: string;
+    nextStepsTitle: string;
+    errRequired: string;
+    errTitleLen: string;
+    errDescLen: string;
+    errLocation: string;
+    errConsent: string;
+  };
+  map: {
+    title: string;
+    subtitle: string;
+    searchIndiaPlaceholder: string;
+    findPlace: string;
+    dateAnyTime: string;
+    useMyLocation: string;
+    gpsDialogTitle: string;
+    gpsDialogBody: string;
+    gpsAllow: string;
+    gpsDeny: string;
+    tileErrorTitle: string;
+    tileErrorBody: string;
+    approxNotice: string;
+  };
+  verification: {
+    claimMine: string;
+    mayMatchMine: string;
+    title: string;
+    subtitle: string;
+    answersPrivateNote: string;
+    extraNoteLabel: string;
+    submitClaim: string;
+    cancelClaim: string;
+    needsReview: string;
+    answersReviewed: string;
+    verified: string;
+    rejected: string;
+    cancelled: string;
+  };
+  matches: {
+    title: string;
+    subtitle: string;
+    advisoryNotice: string;
+    howSuggested: string;
+    simulatedTag: string;
+    computedTag: string;
+  };
+  coordinator: {
+    title: string;
+    subtitle: string;
+    accessDeniedTitle: string;
+    accessDeniedBody: string;
+    switchToCoordinator: string;
+    openLostCount: string;
+    foundCount: string;
+    possibleMatchesCount: string;
+    pendingVerifyCount: string;
+    readyPickupCount: string;
+    tabQueue: string;
+    tabMatches: string;
+    tabPickups: string;
+    tabSettings: string;
+    tabAudit: string;
+    approveMatch: string;
+    rejectMatch: string;
+    verifyAndSchedule: string;
+    requestMoreInfo: string;
+    markReturned: string;
+    flagReport: string;
+    resetDemoData: string;
+    confirmActionTitle: string;
+  };
+  assistant: {
+    buttonLabel: string;
+    title: string;
+    subtitleDemo: string;
+    subtitleLive: string;
+    placeholder: string;
+    privacyBanner: string;
+    welcome: string;
+  };
+  notifications: {
+    title: string;
+    markAllRead: string;
+    empty: string;
+  };
+  help: {
+    title: string;
+    subtitle: string;
+    retentionTitle: string;
+    privacyTitle: string;
+    deskTitle: string;
+  };
+}
